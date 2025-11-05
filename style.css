@@ -1,0 +1,208 @@
+/* --- 1. Variabel Mode Gelap/Terang --- */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --secondary-text: #666666;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --toggle-bg: #e0e0e0;
+    --toggle-fg: #ffffff;
+}
+
+[data-theme='dark'] {
+    --bg-color: #1a1a1a;
+    --card-bg: #2a2a2a;
+    --text-color: #e0e0e0;
+    --secondary-text: #aaaaaa;
+    --border-color: #444444;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --primary-color: #6daffc;
+    --primary-hover: #3d8ffc;
+    --toggle-bg: #555;
+    --toggle-fg: #1a1a1a;
+}
+/* ------------------------------------- */
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: var(--card-bg);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--secondary-text);
+    margin-bottom: 30px;
+}
+
+.controls-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- 2. Styling Search Bar --- */
+#searchBar {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    font-size: 1em;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+#searchBar:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+}
+
+.theme-toggle-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Galeri Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.gallery-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    display: flex; /* Diperlukan untuk JS filter */
+    flex-direction: column;
+    /* --- 3. Transisi untuk Animasi Hover --- */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* --- 3. Animasi Hover --- */
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%; /* 4:3 Aspect Ratio */
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.gallery-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-wrapper:hover .gallery-image {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h2 {
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.prompt-text {
+    font-size: 0.95em;
+    color: var(--secondary-text);
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.copy-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    align-self: flex-start;
+}
+
+.copy-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ... (Kode Lightbox dari sebelumnya tidak berubah, tambahkan di sini) ... */
+.lightbox {
+    display: none; position: fixed; z-index: 1000; padding-top: 60px;
+    left: 0; top: 0; width: 100%; height: 100%; overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+.lightbox-content {
+    margin: auto; display: block; width: 80%; max-width: 900px;
+    max-height: 80vh; object-fit: contain;
+}
+.lightbox-caption {
+    margin: auto; display: block; width: 80%; max-width: 900px;
+    text-align: center; color: #ccc; padding: 10px 0;
+    height: 150px; overflow-y: auto; font-size: 1.1em;
+}
+.close-button {
+    position: absolute; top: 15px; right: 35px; color: #f1f1f1;
+    font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer;
+}
+.close-button:hover, .close-button:focus { color: #bbb; }

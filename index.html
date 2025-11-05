@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Prompt AI Profesional</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Galeri Kreasi AI</h1>
+            <p>Jelajahi gambar AI dan prompt yang menghasilkannya.</p>
+            <div class="controls-wrapper">
+                <input type="text" id="searchBar" placeholder="Cari prompt berdasarkan judul atau isi...">
+                <button id="darkModeToggle" class="theme-toggle-button">Toggle Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="galleryGrid" class="gallery-grid">
+            
+<div class="gallery-card">
+                <div class="image-wrapper">
+                    <img src="1.jpg" alt="AI Generated Image 1" class="gallery-image">
+                </div>
+                <div class="card-content">
+                    <h2>Prompt 1: Model Bomber Jacket</h2>
+                    <p class="prompt-text">
+                        A full-body realistic studio portrait of a male model standing confidently against a clean white background. He wears a black bomber jacket with blue-green and blue-purple accents, loose dark-gray cargo pants with multiple pockets, and white sneakers. The model carries a large black tote bag in one hand while slightly leaning forward with one leg stepping ahead, as if in mid-stride, creating a sense of motion and confidence. The camera is positioned at a low angle, making the subject appear tall and powerful, adding a dynamic and dramatic perspective. His facial expression is neutral yet composed. The lighting is soft and evenly distributed, typical of high-end fashion studio photography. Captured with a Sony Alpha A7R IV using a 50mm lens, f/4 aperture — ultra-detailed textures, sharp focus on the subject, smooth depth of field, minimalist aesthetic, editorial fashion vibe.
+                    </p>
+                    <button class="copy-button">Salin Prompt</button>
+                </div>
+            </div>
+
+            
+<div class="gallery-card">
+                <div class="image-wrapper">
+                    <img src="2.jpg" alt="AI Generated Image 2" class="gallery-image">
+                </div>
+                <div class="card-content">
+                    <h2>Prompt 2: Model Fleece Jacket</h2>
+                    <p class="prompt-text">
+                        A high-quality studio portrait of a stylish young man sitting casually on the floor. He wears a black fleece jacket, beige loose pants, black sneakers, and futuristic sunglasses. The scene is lit with soft, diffused studio lighting, creating gentle shadows and a neutral background. The mood feels modern, confident, and fashion-forward, similar to an editorial photo for a streetwear brand. Ultra-realistic photography, 8K detail, shallow depth of field, Sony Alpha camera, cinematic tone.
+                    </p>
+                    <button class="copy-button">Salin Prompt</button>
+                </div>
+            </div>
+            
+            
+</section>
+    </main>
+
+    
+<div id="lightbox" class="lightbox">
+        <span class="close-button">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
